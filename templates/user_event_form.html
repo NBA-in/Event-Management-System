@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Event - EventLink{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="d-flex align-items-center mb-4">
+                <a href="{{ url_for('user_dashboard') }}" class="btn btn-outline-secondary rounded-circle me-3" style="width: 40px; height: 40px; padding: 0; line-height: 38px; text-align: center;">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <div>
+                    <h2 class="fw-bold mb-0">Create New Event</h2>
+                    <p class="text-muted mb-0">Organize and share your event with the community</p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-5">
+                    <form action="{{ url_for('user_add_event') }}" method="POST">
+                        
+                        <div class="mb-4">
+                            <label for="title" class="form-label fw-bold text-dark">Event Title <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-lg" id="title" name="title" required placeholder="E.g., Local Workshop 2026">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="description" class="form-label fw-bold text-dark">Description <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="description" name="description" rows="4" required placeholder="Provide details about the event..."></textarea>
+                        </div>
+                        
+                        <div class="row mb-4 g-3">
+                            <div class="col-md-6">
+                                <label for="date" class="form-label fw-bold text-dark">Date <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="fa-regular fa-calendar text-muted"></i></span>
+                                    <input type="date" class="form-control border-start-0 ps-0" id="date" name="date" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="time" class="form-label fw-bold text-dark">Time <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="fa-regular fa-clock text-muted"></i></span>
+                                    <input type="time" class="form-control border-start-0 ps-0" id="time" name="time" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-5 g-3">
+                            <div class="col-md-8">
+                                <label for="location" class="form-label fw-bold text-dark">Location <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-location-dot text-muted"></i></span>
+                                    <input type="text" class="form-control border-start-0 ps-0" id="location" name="location" required placeholder="E.g., Central Library">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="capacity" class="form-label fw-bold text-dark">Max Capacity <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-users text-muted"></i></span>
+                                    <input type="number" class="form-control border-start-0 ps-0" id="capacity" name="capacity" required min="1" placeholder="50">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end border-top pt-4">
+                            <a href="{{ url_for('user_dashboard') }}" class="btn btn-light px-4 fw-medium me-md-2">Cancel</a>
+                            <button type="submit" class="btn btn-primary px-5 fw-bold transition-btn shadow-sm">
+                                <i class="fa-solid fa-check-to-slot me-2"></i>Publish Event
+                            </button>
+                        </div>
+                        
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

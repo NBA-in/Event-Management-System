@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - EventLink{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-primary text-white py-5 mb-5 shadow-sm" style="background: linear-gradient(135deg, var(--primary-color) 0%, rgba(67, 56, 202, 0.8) 100%), url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;">
+    <div class="container py-5 text-center">
+        <h1 class="display-4 fw-bold mb-4 text-shadow">Discover Amazing Events</h1>
+        <p class="lead mb-5 fw-medium text-light opacity-75">Join conferences, workshops, and meetups happening near you.</p>
+        
+        <!-- Search Bar -->
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <form action="{{ url_for('index') }}" method="GET" class="bg-white p-3 rounded-pill shadow-lg d-flex align-items-center">
+                    <div class="input-group input-group-lg border-0">
+                        <span class="input-group-text bg-transparent border-0 text-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" class="form-control border-0 shadow-none bg-transparent" name="search" placeholder="Search events or locations..." value="{{ search }}">
+                        
+                        <span class="input-group-text bg-transparent border-0 text-muted border-start"><i class="fa-regular fa-calendar"></i></span>
+                        <input type="date" class="form-control border-0 shadow-none bg-transparent" name="date" value="{{ date_filter }}">
+                        
+                        <button class="btn btn-primary rounded-pill px-4 ms-2 fw-bold" type="submit">Search</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Events Section -->
+<div class="container mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">{% if search or date_filter %}Search Results{% else %}Upcoming Events{% endif %}</h2>
+        {% if search or date_filter %}
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm rounded-pill">Clear Filters</a>
+        {% endif %}
+    </div>
+
+    {% if events %}
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for event in events %}
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 event-card">
+                        <div class="event-card-img-placeholder position-relative">
+                            <i class="fa-solid fa-ticket"></i>
+                            <div class="position-absolute top-0 end-0 m-3">
+                                <span class="badge bg-white text-primary rounded-pill shadow-sm px-3 py-2 fw-bold">
+                                    <i class="fa-solid fa-users me-1"></i> {{ event.capacity }}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-3">{{ event.title }}</h5>
+                            <p class="card-text text-muted mb-4" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                                {{ event.description }}
+                            </p>
+                            
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2 text-secondary"><i class="fa-regular fa-calendar-days text-primary me-2 w-20px text-center"></i> <strong>{{ event.date }}</strong> at {{ event.time }}</li>
+                                <li class="text-secondary"><i class="fa-solid fa-location-dot text-primary me-2 w-20px text-center"></i> {{ event.location }}</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0 p-4 pt-0">
+                            {% if session.get('user_id') %}
+                                <form action="{{ url_for('register_event', event_id=event.id) }}" method="POST">
+                                    <button type="submit" class="btn btn-outline-primary w-100 fw-bold transition-btn rounded-pill">
+                                        <i class="fa-solid fa-check-to-slot me-2"></i>Register Now
+                                    </button>
+                                </form>
+                            {% elif session.get('admin_id') %}
+                                <a href="{{ url_for('edit_event', event_id=event.id) }}" class="btn btn-outline-secondary w-100 fw-bold text-decoration-none rounded-pill">Edit Event</a>
+                            {% else %}
+                                <a href="{{ url_for('login') }}" class="btn btn-outline-primary w-100 fw-bold text-decoration-none rounded-pill">Login to Register</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-5 bg-white rounded-4 shadow-sm">
+            <div class="text-muted mb-3">
+                <i class="fa-regular fa-calendar-xmark fa-4x opacity-50"></i>
+            </div>
+            <h4 class="fw-bold text-secondary">No events found</h4>
+            <p class="text-muted">{% if search or date_filter %}Try adjusting your search criteria.{% else %}Check back later for new events.{% endif %}</p>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+    .w-20px { width: 20px; }
+    .text-shadow { text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+</style>
+{% endblock %}

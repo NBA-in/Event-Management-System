@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - EventLink{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="fa-solid fa-user-plus fa-2x"></i>
+                        </div>
+                        <h3 class="fw-bold">Create an Account</h3>
+                        <p class="text-muted">Join EventLink to discover and register for events</p>
+                    </div>
+                    
+                    <form action="{{ url_for('register') }}" method="POST">
+                        <div class="mb-3">
+                            <label for="name" class="form-label fw-medium">Full Name</label>
+                            <input type="text" class="form-control" id="name" name="name" required placeholder="John Doe">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-medium">Email address</label>
+                            <input type="email" class="form-control" id="email" name="email" required placeholder="name@example.com">
+                        </div>
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-medium">Password</label>
+                            <input type="password" class="form-control" id="password" name="password" required minlength="6" placeholder="Create a password (min 6 chars)">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold transition-btn">Sign Up</button>
+                    </form>
+                    
+                    <div class="text-center mt-4 pt-3 border-top">
+                        <p class="mb-0 text-muted">Already have an account? <a href="{{ url_for('login') }}" class="text-primary text-decoration-none fw-medium hover-primary">Sign in</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
